@@ -7,6 +7,8 @@ Models:
 - Embedder: [alejandro-rodriguez/galician-embedding-me5-base](https://huggingface.co/alejandro-rodriguez/galician-embedding-me5-base) (revision `v0.2-mix`): multilingual-e5-base fine-tuned on synthetic Galician questions and translated legal triplets, then interpolated 0.9 / 0.1 with its base.
 - Reranker: [alejandro-rodriguez/galician-reranker-me5-base](https://huggingface.co/alejandro-rodriguez/galician-reranker-me5-base) (revision `v0.1-rerank1`): a multilingual-e5-base cross-encoder trained on the same data, with listwise distillation from bge-reranker-v2-m3.
 
+Preprint: [Un modelo de embeddings e un reordenador para textos administrativos galegos adestrados sen anotación humana nova](https://doi.org/10.5281/zenodo.24985743) (Zenodo, 2026; in Galician, with an English abstract).
+
 ## Main results
 
 DOG-RAG, 917 queries (501 questions with their paraphrases), document level, top 10 then top 3. Our index is the public DOG 2025 text plus the 122 DOG-RAG source documents (2,661 documents, 36,318 chunks), not the 12,000+ documents of the DOG-RAG paper, so absolute numbers are not comparable with that paper's tables.
@@ -89,6 +91,21 @@ python src/eval_dog.py --retrievers bm25,galician=alejandro-rodriguez/galician-e
 ```
 
 Local working files (downloads, checkpoints, caches) go under `work/`, which is ignored by git.
+
+## Citation
+
+If you use this code or the models, please cite the preprint (in Galician, with an English abstract):
+
+```bibtex
+@misc{rodriguezalvarez2026galician,
+  author    = {Rodríguez Álvarez, Alejandro},
+  title     = {Un modelo de embeddings e un reordenador para textos administrativos galegos adestrados sen anotación humana nova},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24985743},
+  url       = {https://doi.org/10.5281/zenodo.24985743}
+}
+```
 
 ## Data and licences
 
